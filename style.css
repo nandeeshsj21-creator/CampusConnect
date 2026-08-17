@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background-color:#f4f6f9;
+}
+
+header{
+    background-color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    color:#1e3a8a;
+    font-size:48px;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.btn{
+    display:inline-block;
+    width:150px;
+    padding:12px;
+    margin:10px;
+    background-color:blue;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background-color:darkblue;
+}
+
+.about{
+    width:80%;
+    margin:auto;
+    text-align:center;
+    padding:40px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background-color:white;
+    margin-top:50px;
+}
+
+.auth-page{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+form{
+    background-color:white;
+    width:350px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+input,
+select{
+    width:90%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid gray;
+    border-radius:5px;
+}
+
+input:focus{
+    border-color:blue;
+}
+
+button{
+    width:150px;
+    padding:10px;
+    background-color:blue;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:darkblue;
+}
+
+#message{
+    margin-bottom:15px;
+    font-weight:bold;
+}

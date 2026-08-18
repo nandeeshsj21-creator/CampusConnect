@@ -19,31 +19,36 @@
         <input
             id="name"
             type="text"
-            placeholder="Enter Full Name">
+            placeholder="Enter Full Name"
+            required>
 
         <label for="srn">SRN</label>
         <input
             id="srn"
             type="text"
-            placeholder="Enter SRN">
+            placeholder="Enter SRN"
+            required>
 
         <label for="email">College Email</label>
         <input
             id="email"
             type="email"
-            placeholder="Enter College Email">
+            placeholder="Enter College Email"
+            required>
 
         <label for="phone">Phone Number</label>
         <input
             id="phone"
             type="tel"
-            placeholder="Enter Mobile Number">
+            placeholder="Enter Mobile Number"
+            required>
 
         <label for="password">Password</label>
         <input
             id="password"
             type="password"
-            placeholder="Enter Password">
+            placeholder="Enter Password"
+            required>
 
         <label for="confirmPassword">
             Confirm Password
@@ -52,15 +57,19 @@
         <input
             id="confirmPassword"
             type="password"
-            placeholder="Confirm Password">
+            placeholder="Confirm Password"
+            required>
 
         <label for="department">
             Department
         </label>
 
-        <select id="department">
+        <select id="department" required>
 
-            <option>Select Department</option>
+            <option value="">
+                Select Department
+            </option>
+
             <option>CSE</option>
             <option>ISE</option>
             <option>ECE</option>
@@ -73,9 +82,12 @@
             Semester
         </label>
 
-        <select id="semester">
+        <select id="semester" required>
 
-            <option>Select Semester</option>
+            <option value="">
+                Select Semester
+            </option>
+
             <option>1</option>
             <option>2</option>
             <option>3</option>

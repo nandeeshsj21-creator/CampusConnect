@@ -13,27 +13,29 @@
 
     <h1>Login</h1>
 
-    <form>
+    <form id="loginForm">
 
-        <label for="email">
+        <label for="loginEmail">
             College Email
         </label>
 
         <input
-            id="email"
+            id="loginEmail"
             type="email"
-            placeholder="Enter College Email"
+            placeholder="Enter Email"
             required>
 
-        <label for="password">
+        <label for="loginPassword">
             Password
         </label>
 
         <input
-            id="password"
+            id="loginPassword"
             type="password"
             placeholder="Enter Password"
             required>
+
+        <p id="loginMessage"></p>
 
         <button type="submit">
             Login
@@ -41,13 +43,7 @@
 
     </form>
 
-    <p>
-        Don't have an account?
-    </p>
-
-    <a href="register.html">
-        Register Here
-    </a>
+    <script src="script.js"></script>
 
 </body>
 

@@ -11,37 +11,53 @@
 
 <body class="auth-page">
 
-    <h1>Login</h1>
+    <div class="auth-container">
 
-    <form id="loginForm">
+        <h1>CampusConnect</h1>
 
-        <label for="loginEmail">
-            College Email
-        </label>
+        <h2>Student Login</h2>
 
-        <input
-            id="loginEmail"
-            type="email"
-            placeholder="Enter Email"
-            required>
+        <form id="loginForm">
 
-        <label for="loginPassword">
-            Password
-        </label>
+            <label for="loginEmail">
+                College Email
+            </label>
 
-        <input
-            id="loginPassword"
-            type="password"
-            placeholder="Enter Password"
-            required>
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="Enter College Email"
+                required>
 
-        <p id="loginMessage"></p>
+            <label for="loginPassword">
+                Password
+            </label>
 
-        <button type="submit">
-            Login
-        </button>
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter Password"
+                required>
 
-    </form>
+            <p id="loginMessage"></p>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Register Here
+            </a>
+
+        </p>
+
+    </div>
 
     <script src="script.js"></script>
 

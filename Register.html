@@ -11,101 +11,132 @@
 
 <body class="auth-page">
 
-    <h1>Student Registration</h1>
+    <div class="auth-container">
 
-    <form id="registerForm">
+        <h1>CampusConnect</h1>
 
-        <label for="name">Name</label>
-        <input
-            id="name"
-            type="text"
-            placeholder="Enter Full Name"
-            required>
+        <h2>Student Registration</h2>
 
-        <label for="srn">SRN</label>
-        <input
-            id="srn"
-            type="text"
-            placeholder="Enter SRN"
-            required>
+        <form id="registerForm">
 
-        <label for="email">College Email</label>
-        <input
-            id="email"
-            type="email"
-            placeholder="Enter College Email"
-            required>
+            <label for="name">
+                Full Name
+            </label>
 
-        <label for="phone">Phone Number</label>
-        <input
-            id="phone"
-            type="tel"
-            placeholder="Enter Mobile Number"
-            required>
+            <input
+                id="name"
+                type="text"
+                placeholder="Enter Full Name"
+                required>
 
-        <label for="password">Password</label>
-        <input
-            id="password"
-            type="password"
-            placeholder="Enter Password"
-            required>
+            <label for="srn">
+                SRN
+            </label>
 
-        <label for="confirmPassword">
-            Confirm Password
-        </label>
+            <input
+                id="srn"
+                type="text"
+                placeholder="Enter SRN"
+                required>
 
-        <input
-            id="confirmPassword"
-            type="password"
-            placeholder="Confirm Password"
-            required>
+            <label for="email">
+                College Email
+            </label>
 
-        <label for="department">
-            Department
-        </label>
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter College Email"
+                required>
 
-        <select id="department" required>
+            <label for="phone">
+                Phone Number
+            </label>
 
-            <option value="">
-                Select Department
-            </option>
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Enter Mobile Number"
+                required>
 
-            <option>CSE</option>
-            <option>ISE</option>
-            <option>ECE</option>
-            <option>ME</option>
-            <option>CIVIL</option>
+            <label for="password">
+                Password
+            </label>
 
-        </select>
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter Password"
+                required>
 
-        <label for="semester">
-            Semester
-        </label>
+            <label for="confirmPassword">
+                Confirm Password
+            </label>
 
-        <select id="semester" required>
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Confirm Password"
+                required>
 
-            <option value="">
-                Select Semester
-            </option>
+            <label for="department">
+                Department
+            </label>
 
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
+            <select id="department" required>
 
-        </select>
+                <option value="">
+                    Select Department
+                </option>
 
-        <p id="message"></p>
+                <option>CSE</option>
+                <option>ISE</option>
+                <option>ECE</option>
+                <option>ME</option>
+                <option>CIVIL</option>
 
-        <button type="submit">
-            Register
-        </button>
+            </select>
 
-    </form>
+            <label for="semester">
+                Semester
+            </label>
+
+            <select id="semester" required>
+
+                <option value="">
+                    Select Semester
+                </option>
+
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+
+            </select>
+
+            <p id="message"></p>
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login Here
+            </a>
+
+        </p>
+
+    </div>
 
     <script src="script.js"></script>
 

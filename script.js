@@ -1,17 +1,45 @@
+// =========================
+// LOGIN CHECK
+// =========================
+
+let isLoggedIn =
+sessionStorage.getItem(
+    "isLoggedIn"
+);
+
+if (
+    (
+        window.location.pathname.includes("dashboard.html")
+        ||
+        window.location.pathname.includes("profile.html")
+    )
+    &&
+    isLoggedIn !== "true"
+) {
+
+    window.location.href =
+    "login.html";
+
+}
+
+
+
+// =========================
 // REGISTER
+// =========================
 
 let registerForm =
 document.getElementById(
     "registerForm"
 );
 
-if(registerForm){
+if (registerForm) {
 
     registerForm.addEventListener(
 
         "submit",
 
-        function(event){
+        function (event) {
 
             event.preventDefault();
 
@@ -60,7 +88,9 @@ if(registerForm){
                 "message"
             );
 
-            if(password.length < 8){
+
+
+            if (password.length < 8) {
 
                 message.textContent =
                 "Password must be at least 8 characters";
@@ -71,7 +101,9 @@ if(registerForm){
                 return;
             }
 
-            if(password !== confirmPassword){
+
+
+            if (password !== confirmPassword) {
 
                 message.textContent =
                 "Passwords Do Not Match";
@@ -82,17 +114,21 @@ if(registerForm){
                 return;
             }
 
+
+
             let student = {
 
-                name:name,
-                srn:srn,
-                email:email,
-                phone:phone,
-                password:password,
-                department:department,
-                semester:semester
+                name: name,
+                srn: srn,
+                email: email,
+                phone: phone,
+                password: password,
+                department: department,
+                semester: semester
 
             };
+
+
 
             localStorage.setItem(
 
@@ -102,18 +138,22 @@ if(registerForm){
 
             );
 
+
+
             message.textContent =
             "Registration Successful";
 
             message.style.color =
             "green";
 
-            setTimeout(function(){
+
+
+            setTimeout(function () {
 
                 window.location.href =
                 "login.html";
 
-            },2000);
+            }, 2000);
 
         }
 
@@ -123,20 +163,22 @@ if(registerForm){
 
 
 
+// =========================
 // LOGIN
+// =========================
 
 let loginForm =
 document.getElementById(
     "loginForm"
 );
 
-if(loginForm){
+if (loginForm) {
 
     loginForm.addEventListener(
 
         "submit",
 
-        function(event){
+        function (event) {
 
             event.preventDefault();
 
@@ -150,6 +192,8 @@ if(loginForm){
                 "loginPassword"
             ).value;
 
+
+
             let student =
 
             JSON.parse(
@@ -160,15 +204,21 @@ if(loginForm){
 
             );
 
+
+
             let loginMessage =
 
             document.getElementById(
                 "loginMessage"
             );
 
-            if(
 
-                student &&
+
+            if (
+
+                student
+
+                &&
 
                 email === student.email
 
@@ -176,7 +226,7 @@ if(loginForm){
 
                 password === student.password
 
-            ){
+            ) {
 
                 loginMessage.textContent =
                 "Login Successful";
@@ -184,12 +234,28 @@ if(loginForm){
                 loginMessage.style.color =
                 "green";
 
-                window.location.href =
-                "dashboard.html";
+
+
+                sessionStorage.setItem(
+
+                    "isLoggedIn",
+
+                    "true"
+
+                );
+
+
+
+                setTimeout(function () {
+
+                    window.location.href =
+                    "dashboard.html";
+
+                }, 1000);
 
             }
 
-            else{
+            else {
 
                 loginMessage.textContent =
                 "Invalid Email or Password";
@@ -207,7 +273,9 @@ if(loginForm){
 
 
 
-// PROFILE PAGE
+// =========================
+// GET STUDENT DATA
+// =========================
 
 let student =
 
@@ -219,57 +287,11 @@ JSON.parse(
 
 );
 
-if(student){
-
-    let nameElement =
-    document.getElementById(
-        "profileName"
-    );
-
-    let srnElement =
-    document.getElementById(
-        "profileSRN"
-    );
-
-    let emailElement =
-    document.getElementById(
-        "profileEmail"
-    );
-
-    let departmentElement =
-    document.getElementById(
-        "profileDepartment"
-    );
-
-    let semesterElement =
-    document.getElementById(
-        "profileSemester"
-    );
-
-    if(nameElement){
-
-        nameElement.textContent =
-        student.name;
-
-        srnElement.textContent =
-        student.srn;
-
-        emailElement.textContent =
-        student.email;
-
-        departmentElement.textContent =
-        student.department;
-
-        semesterElement.textContent =
-        student.semester;
-
-    }
-
-}
 
 
-
-// DASHBOARD WELCOME
+// =========================
+// DASHBOARD
+// =========================
 
 let welcomeElement =
 
@@ -277,7 +299,7 @@ document.getElementById(
     "welcomeMessage"
 );
 
-if(
+if (
 
     welcomeElement
 
@@ -285,12 +307,181 @@ if(
 
     student
 
-){
+) {
 
     welcomeElement.textContent =
 
-    "Welcome " +
+    `Welcome ${student.name}`;
 
+}
+
+
+
+let departmentInfo =
+
+document.getElementById(
+    "departmentInfo"
+);
+
+if (
+
+    departmentInfo
+
+    &&
+
+    student
+
+) {
+
+    departmentInfo.textContent =
+
+    student.department;
+
+}
+
+
+
+let semesterInfo =
+
+document.getElementById(
+    "semesterInfo"
+);
+
+if (
+
+    semesterInfo
+
+    &&
+
+    student
+
+) {
+
+    semesterInfo.textContent =
+
+    student.semester;
+
+}
+
+
+
+// =========================
+// PROFILE PAGE
+// =========================
+
+let profileName =
+
+document.getElementById(
+    "profileName"
+);
+
+let profileSRN =
+
+document.getElementById(
+    "profileSRN"
+);
+
+let profileEmail =
+
+document.getElementById(
+    "profileEmail"
+);
+
+let profilePhone =
+
+document.getElementById(
+    "profilePhone"
+);
+
+let profileDepartment =
+
+document.getElementById(
+    "profileDepartment"
+);
+
+let profileSemester =
+
+document.getElementById(
+    "profileSemester"
+);
+
+let profileWelcome =
+
+document.getElementById(
+    "profileWelcome"
+);
+
+
+
+if (
+
+    profileName
+
+    &&
+
+    student
+
+) {
+
+    profileName.textContent =
     student.name;
+
+    profileSRN.textContent =
+    student.srn;
+
+    profileEmail.textContent =
+    student.email;
+
+    profilePhone.textContent =
+    student.phone;
+
+    profileDepartment.textContent =
+    student.department;
+
+    profileSemester.textContent =
+    student.semester;
+
+
+
+    if (profileWelcome) {
+
+        profileWelcome.textContent =
+
+        `Welcome ${student.name}`;
+
+    }
+
+}
+
+
+
+// =========================
+// LOGOUT
+// =========================
+
+let logoutBtn =
+
+document.getElementById(
+    "logoutBtn"
+);
+
+if (logoutBtn) {
+
+    logoutBtn.addEventListener(
+
+        "click",
+
+        function () {
+
+            sessionStorage.removeItem(
+                "isLoggedIn"
+            );
+
+            window.location.href =
+            "login.html";
+
+        }
+
+    );
 
 }
